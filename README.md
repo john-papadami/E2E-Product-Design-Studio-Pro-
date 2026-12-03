@@ -1,7 +1,9 @@
 <div align="center">
 
 # E2E Product Design Studio Pro
+
 <img width="1488" height="714" alt="E2E Stories" src="https://github.com/user-attachments/assets/e3e49786-9cfa-4f30-a2d5-27f60b8d7705" />
+
 ### An AI-powered, multi-agent product strategy and design workspace.
 
 Transform a product opportunity into a structured, actionable product vision — connecting market strategy, customer needs, technical feasibility, user experience, and measurable outcomes through five specialized AI perspectives.
