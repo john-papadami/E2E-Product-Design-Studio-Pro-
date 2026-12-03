@@ -10,7 +10,7 @@ Transform a product opportunity into a structured, actionable product vision —
 
 [**Explore the E2E Product Design Framework**](https://jpapadami.wixsite.com/home/e2e-product-design-framework)
 ·
-[**View the Lite edition**](https://github.com/john-papadami/E2E-Product-Design-Studio-Lite-)
+[**View Lite edition**](https://github.com/john-papadami/E2E-Product-Design-Studio-Lite-)
 
 </div>
 
