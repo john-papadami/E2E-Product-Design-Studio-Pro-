@@ -8,9 +8,11 @@
 
 Transform a product opportunity into a structured, actionable product vision — connecting market strategy, customer needs, technical feasibility, user experience, and measurable outcomes through five specialized AI perspectives.
 
-[**Explore the E2E Product Design Framework**](https://jpapadami.wixsite.com/home/e2e-product-design-framework)
+[**Explore E2E Product Design Framework**](https://jpapadami.wixsite.com/home/e2e-product-design-framework)
 ·
 [**View Lite edition**](https://github.com/john-papadami/E2E-Product-Design-Studio-Lite-)
+·
+[**Try E2E Product Design Stuido Pro**](https://e2e-product-design-studio-pro.ai.studio/)
 
 </div>
 
