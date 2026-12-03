@@ -69,7 +69,7 @@ export const StoryNavigation: React.FC<StoryNavigationProps> = ({ activeTab, onS
   ];
 
   return (
-    <nav className="border-b border-zinc-800/80 bg-zinc-950/60 backdrop-blur-md sticky top-[69px] z-20" aria-label="E2E Framework Stories Navigation">
+    <nav className="border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-[65px] z-20 transition-colors" aria-label="E2E Framework Stories Navigation">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex space-x-1 sm:space-x-1.5 overflow-x-auto py-2.5 scrollbar-none">
           {tabs.map((tab) => {
@@ -81,15 +81,15 @@ export const StoryNavigation: React.FC<StoryNavigationProps> = ({ activeTab, onS
                 onClick={() => onSelectTab(tab.id)}
                 className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-left transition-all shrink-0 border ${
                   isActive
-                    ? 'bg-zinc-900/95 text-white border-zinc-700 shadow-lg shadow-black/40 ring-1 ring-cyan-500/40'
-                    : 'bg-transparent text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50 border-transparent'
+                    ? 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 border-slate-900 dark:border-slate-100 shadow-sm'
+                    : 'bg-transparent text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/60 border-transparent'
                 }`}
               >
                 <div
                   className={`w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
                     isActive
-                      ? 'bg-gradient-to-br from-cyan-500/20 to-purple-500/20 text-cyan-300 border border-cyan-500/30'
-                      : 'bg-zinc-900 text-zinc-500 border border-zinc-800'
+                      ? 'bg-indigo-600 dark:bg-indigo-600 text-white border border-indigo-500'
+                      : 'bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -98,18 +98,18 @@ export const StoryNavigation: React.FC<StoryNavigationProps> = ({ activeTab, onS
                   <div className="flex items-center gap-1.5">
                     <span
                       className={`text-[11px] font-mono font-semibold ${
-                        isActive ? 'text-cyan-400' : 'text-zinc-500'
+                        isActive ? 'text-indigo-300 dark:text-indigo-600' : 'text-slate-400 dark:text-slate-500'
                       }`}
                     >
                       {tab.number}
                     </span>
-                    <span className="text-xs font-semibold tracking-tight">
+                    <span className="text-xs font-semibold tracking-tight whitespace-nowrap">
                       {tab.label}
                     </span>
                   </div>
                   <span
                     className={`text-[10px] truncate max-w-[130px] hidden md:block ${
-                      isActive ? 'text-zinc-300' : 'text-zinc-500'
+                      isActive ? 'text-slate-300 dark:text-slate-600' : 'text-slate-500 dark:text-slate-400'
                     }`}
                   >
                     {tab.sublabel}

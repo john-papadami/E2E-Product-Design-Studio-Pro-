@@ -98,23 +98,24 @@ export const RefineStoryModal: React.FC<RefineStoryModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-      <div className="bg-zinc-900 rounded-2xl max-w-lg w-full border border-zinc-800 shadow-2xl overflow-hidden flex flex-col">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 dark:bg-black/75 backdrop-blur-xs animate-fadeIn">
+      <div className="bg-white dark:bg-slate-900 rounded-2xl max-w-lg w-full border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden flex flex-col">
         {/* Header */}
-        <div className="p-4 border-b border-zinc-800 flex items-center justify-between bg-zinc-950/80">
+        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950/60">
           <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <div className="flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400 uppercase font-semibold">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
               <span>AI Story Refinement</span>
             </div>
-            <h3 className="text-sm font-bold text-white mt-0.5 font-sans">
+            <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-0.5 font-sans">
               Refine Story 0{storyIndex}: {storyName}
             </h3>
           </div>
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="p-1 rounded-lg text-zinc-400 hover:text-white hover:bg-zinc-800 transition-colors"
+            aria-label="Close modal"
+            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800 transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -123,7 +124,7 @@ export const RefineStoryModal: React.FC<RefineStoryModalProps> = ({
         {/* Body */}
         <form onSubmit={handleRefineSubmit} className="p-5 space-y-4">
           <div>
-            <label className="block text-xs font-semibold text-zinc-300 mb-1">
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
               What would you like to refine or deepen in this story?
             </label>
             <textarea
@@ -133,14 +134,14 @@ export const RefineStoryModal: React.FC<RefineStoryModalProps> = ({
               value={instruction}
               onChange={(e) => setInstruction(e.target.value)}
               disabled={isLoading}
-              className="w-full px-3 py-2 text-xs rounded-xl border border-zinc-800 bg-zinc-950 text-zinc-100 placeholder-zinc-500 focus:outline-hidden focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500"
+              className="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 focus:outline-hidden focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
             />
           </div>
 
           {/* Quick Suggestions */}
           {suggestions.length > 0 && (
             <div className="space-y-1.5">
-              <span className="text-[11px] font-mono text-zinc-400 uppercase">Suggested Prompts:</span>
+              <span className="text-[11px] font-mono text-slate-500 dark:text-slate-400 uppercase">Suggested Prompts:</span>
               <div className="space-y-1">
                 {suggestions.map((sug, sIdx) => (
                   <button
@@ -148,7 +149,7 @@ export const RefineStoryModal: React.FC<RefineStoryModalProps> = ({
                     type="button"
                     onClick={() => setInstruction(sug)}
                     disabled={isLoading}
-                    className="w-full text-left p-2.5 rounded-xl text-xs bg-zinc-950 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors"
+                    className="w-full text-left p-2.5 rounded-xl text-xs bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors"
                   >
                     ↳ {sug}
                   </button>
@@ -158,24 +159,24 @@ export const RefineStoryModal: React.FC<RefineStoryModalProps> = ({
           )}
 
           {errorMessage && (
-            <div className="p-3 bg-rose-950/60 border border-rose-800/80 rounded-xl text-xs text-rose-200">
+            <div className="p-3 bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/80 rounded-xl text-xs text-rose-700 dark:text-rose-200">
               {errorMessage}
             </div>
           )}
 
-          <div className="pt-2 border-t border-zinc-800 flex items-center justify-end gap-3">
+          <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
             <button
               type="button"
               onClick={onClose}
               disabled={isLoading}
-              className="px-3.5 py-1.5 text-xs font-medium text-zinc-400 hover:text-white transition-colors"
+              className="px-3.5 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isLoading || !instruction.trim()}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 via-indigo-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white text-xs font-bold transition-all disabled:opacity-50 shadow-md shadow-cyan-950/50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors disabled:opacity-50 shadow-sm whitespace-nowrap"
             >
               {isLoading ? (
                 <>
@@ -184,7 +185,7 @@ export const RefineStoryModal: React.FC<RefineStoryModalProps> = ({
                 </>
               ) : (
                 <>
-                  <Sparkles className="w-3.5 h-3.5 text-cyan-200" />
+                  <Sparkles className="w-3.5 h-3.5 text-indigo-200" />
                   <span>Apply AI Refinement</span>
                 </>
               )}

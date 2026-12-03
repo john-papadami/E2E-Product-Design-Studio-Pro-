@@ -1,9 +1,11 @@
 import React, { useState } from 'react';
-import { Sparkles, Download, Layers, BookOpen, PlusCircle, Check, Copy, Bot } from 'lucide-react';
+import { Sparkles, Download, Layers, BookOpen, Check, Copy, Bot, Sun, Moon } from 'lucide-react';
 import { FullFrameworkData } from '../types/framework';
 
 interface HeaderProps {
   frameworkData: FullFrameworkData;
+  isDark: boolean;
+  onToggleTheme: () => void;
   onOpenNewModal: () => void;
   onToggleUcdModal: () => void;
   onToggleMethodologies?: () => void;
@@ -13,6 +15,8 @@ interface HeaderProps {
 
 export const Header: React.FC<HeaderProps> = ({
   frameworkData,
+  isDark,
+  onToggleTheme,
   onOpenNewModal,
   onToggleUcdModal,
   onToggleMethodologies,
@@ -59,30 +63,30 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header className="border-b border-zinc-800/80 bg-zinc-950/80 backdrop-blur-xl sticky top-0 z-30">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
+    <header className="border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md sticky top-0 z-30 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           {/* Brand & Framework Title */}
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500/20 via-indigo-500/20 to-purple-500/20 border border-cyan-500/40 text-cyan-300 flex items-center justify-center font-bold tracking-tight shrink-0 shadow-lg shadow-cyan-950/40">
-              <Sparkles className="w-5 h-5 text-cyan-400" />
+            <div className="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold tracking-tight shrink-0 shadow-xs">
+              <Sparkles className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-base font-bold tracking-tight text-white font-sans">
+                <h1 className="text-base font-bold tracking-tight text-slate-900 dark:text-white font-sans whitespace-nowrap">
                   E2E Product Design Studio
                 </h1>
-                <span className="text-zinc-600 font-normal">/</span>
-                <span className="text-xs font-mono text-cyan-300 font-medium bg-cyan-950/50 px-2 py-0.5 rounded border border-cyan-800/60">
+                <span className="text-slate-300 dark:text-slate-700 font-normal">/</span>
+                <span className="text-xs font-mono text-indigo-700 dark:text-indigo-300 font-medium bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-800/80 whitespace-nowrap">
                   {frameworkData.productContext.productName}
                 </span>
               </div>
-              <div className="flex items-center gap-2 text-xs text-zinc-400 mt-0.5">
-                <span className="text-zinc-300">John Papadami Framework</span>
-                <span aria-hidden="true" className="text-zinc-600">·</span>
+              <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                <span className="text-slate-700 dark:text-slate-300">John Papadami Framework</span>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
                 <span>5 Core Stories</span>
-                <span aria-hidden="true" className="text-zinc-600">·</span>
-                <span className="text-cyan-400">Autonomous Agents & UCD Engine</span>
+                <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+                <span className="text-indigo-600 dark:text-indigo-400 font-medium">AI Agents & UCD Engine</span>
               </div>
             </div>
           </div>
@@ -90,25 +94,25 @@ export const Header: React.FC<HeaderProps> = ({
           {/* Action Toolbar */}
           <div className="flex flex-wrap items-center gap-2">
             {/* Quick Sample Selector */}
-            <div className="flex items-center text-xs text-zinc-300 bg-zinc-900/90 rounded-lg p-0.5 border border-zinc-800">
-              <span className="px-2 py-1 text-zinc-500 font-medium hidden sm:inline">Presets:</span>
+            <div className="flex items-center text-xs text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 rounded-lg p-0.5 border border-slate-200 dark:border-slate-700">
+              <span className="px-2 py-1 text-slate-500 dark:text-slate-400 font-medium hidden sm:inline">Presets:</span>
               <button
                 onClick={() => onSelectSample('omnidesk')}
-                className="px-2.5 py-1 rounded text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
+                className="px-2.5 py-1 rounded-md text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
                 title="Enterprise Support & Incident AI"
               >
                 OmniDesk
               </button>
               <button
                 onClick={() => onSelectSample('pulsecare')}
-                className="px-2.5 py-1 rounded text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
+                className="px-2.5 py-1 rounded-md text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
                 title="Remote Chronic Care HealthTech"
               >
                 PulseCare
               </button>
               <button
                 onClick={() => onSelectSample('finflow')}
-                className="px-2.5 py-1 rounded text-zinc-300 hover:text-white hover:bg-zinc-800 transition-colors"
+                className="px-2.5 py-1 rounded-md text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-700 transition-colors whitespace-nowrap"
                 title="Autonomous Wealth & Portfolio AI"
               >
                 FinFlow
@@ -119,10 +123,10 @@ export const Header: React.FC<HeaderProps> = ({
             {onToggleAgents && (
               <button
                 onClick={onToggleAgents}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-cyan-500/30 text-cyan-300 bg-cyan-950/30 hover:bg-cyan-950/60 hover:border-cyan-400 text-xs font-medium transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
                 title="Convene the 5-Agent Council Review & Cross-Story Swarm"
               >
-                <Bot className="w-3.5 h-3.5 text-cyan-400" />
+                <Bot className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400" />
                 <span>AI Agents</span>
               </button>
             )}
@@ -131,10 +135,10 @@ export const Header: React.FC<HeaderProps> = ({
             {onToggleMethodologies && (
               <button
                 onClick={onToggleMethodologies}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-500/30 text-emerald-300 bg-emerald-950/30 hover:bg-emerald-950/60 hover:border-emerald-400 text-xs font-medium transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
                 title="View all 17 embedded UX methodologies across the 5 stories"
               >
-                <Layers className="w-3.5 h-3.5 text-emerald-400" />
+                <Layers className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>UX Playbook</span>
               </button>
             )}
@@ -142,9 +146,9 @@ export const Header: React.FC<HeaderProps> = ({
             {/* Framework Engine Explainer Button */}
             <button
               onClick={onToggleUcdModal}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-300 bg-zinc-900/90 hover:bg-zinc-800 hover:text-white text-xs font-medium transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
             >
-              <BookOpen className="w-3.5 h-3.5 text-zinc-400" />
+              <BookOpen className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
               <span>UCD Engine</span>
             </button>
 
@@ -152,30 +156,30 @@ export const Header: React.FC<HeaderProps> = ({
             <div className="relative">
               <button
                 onClick={() => setExportMenuOpen(!exportMenuOpen)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-700 text-zinc-300 bg-zinc-900/90 hover:bg-zinc-800 hover:text-white text-xs font-medium transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-medium transition-colors whitespace-nowrap shrink-0"
               >
-                <Download className="w-3.5 h-3.5 text-zinc-400" />
+                <Download className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 <span>Export</span>
               </button>
               {exportMenuOpen && (
-                <div className="absolute right-0 mt-1.5 w-48 bg-zinc-900 border border-zinc-800 rounded-xl shadow-2xl py-1 z-40 text-xs backdrop-blur-md divide-y divide-zinc-800">
+                <div className="absolute right-0 mt-1.5 w-48 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-xl py-1 z-40 text-xs divide-y divide-slate-100 dark:divide-slate-800">
                   <div className="py-1">
                     <button
                       onClick={handleCopyMarkdown}
-                      className="w-full text-left px-3 py-2 text-zinc-300 hover:bg-zinc-800 hover:text-white flex items-center justify-between"
+                      className="w-full text-left px-3 py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white flex items-center justify-between"
                     >
                       <span>{copied ? 'Copied to Clipboard!' : 'Copy as Markdown'}</span>
-                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-zinc-400" />}
+                      {copied ? <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
                     </button>
                     <button
                       onClick={handleDownloadMarkdown}
-                      className="w-full text-left px-3 py-2 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                      className="w-full text-left px-3 py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
                     >
                       Download Markdown (.md)
                     </button>
                     <button
                       onClick={handleDownloadJson}
-                      className="w-full text-left px-3 py-2 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                      className="w-full text-left px-3 py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
                     >
                       Download JSON Data (.json)
                     </button>
@@ -183,7 +187,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="py-1">
                     <button
                       onClick={handlePrint}
-                      className="w-full text-left px-3 py-2 text-zinc-300 hover:bg-zinc-800 hover:text-white"
+                      className="w-full text-left px-3 py-2 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
                     >
                       Print / Save as PDF
                     </button>
@@ -192,12 +196,22 @@ export const Header: React.FC<HeaderProps> = ({
               )}
             </div>
 
+            {/* Theme Toggle Button */}
+            <button
+              onClick={onToggleTheme}
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+              className="p-2 text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white rounded-lg transition-colors border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800"
+            >
+              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
+
             {/* Generate New Analysis */}
             <button
               onClick={onOpenNewModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-cyan-600 via-indigo-600 to-purple-600 hover:from-cyan-500 hover:to-purple-500 text-white text-xs font-semibold transition-all shadow-md shadow-cyan-950/50 hover:shadow-cyan-900/60"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition-colors shadow-sm whitespace-nowrap shrink-0"
             >
-              <Sparkles className="w-3.5 h-3.5 text-cyan-200" />
+              <Sparkles className="w-3.5 h-3.5" />
               <span>Generate AI Framework</span>
             </button>
           </div>

@@ -73,17 +73,17 @@ export const UcdEngineView: React.FC<UcdEngineViewProps> = ({ frameworkData }) =
   return (
     <div className="space-y-8 animate-fadeIn">
       {/* Banner */}
-      <div className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl backdrop-blur-md">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm transition-colors">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-mono text-cyan-400 uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-xs font-mono text-indigo-600 dark:text-indigo-400 uppercase tracking-wider font-semibold">
             <span>Practical Engine</span>
-            <span aria-hidden="true" className="text-zinc-600">·</span>
-            <span>John Papadami Methodology</span>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">·</span>
+            <span className="text-slate-500 dark:text-slate-400">John Papadami Methodology</span>
           </div>
-          <h2 className="text-xl font-bold text-white tracking-tight font-sans">
+          <h2 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight font-sans">
             User-Centered Design (UCD) Engine
           </h2>
-          <p className="text-sm text-zinc-400 max-w-3xl leading-relaxed">
+          <p className="text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
             The User-Centered Design (UCD) process acts as the practical engine within the broader E2E framework, ensuring that product decisions are continuously driven by real user needs. By moving iteratively from initial research to final evaluation, this process aligns business objectives with actionable, user-focused design deliverables.
           </p>
         </div>
@@ -91,8 +91,8 @@ export const UcdEngineView: React.FC<UcdEngineViewProps> = ({ frameworkData }) =
 
       {/* 5-Step Linear Engine Progression */}
       <div className="space-y-4">
-        <div className="border-b border-zinc-800 pb-2">
-          <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+        <div className="border-b border-slate-200 dark:border-slate-800 pb-2">
+          <h3 className="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">
             The 5 Iterative UCD Engine Phases
           </h3>
         </div>
@@ -101,34 +101,34 @@ export const UcdEngineView: React.FC<UcdEngineViewProps> = ({ frameworkData }) =
           {ucdSteps.map((step, idx) => (
             <div
               key={step.step}
-              className="p-4 rounded-xl border border-zinc-800/90 bg-zinc-900/70 backdrop-blur-sm flex flex-col justify-between space-y-4 hover:border-zinc-700 transition-colors shadow-sm"
+              className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col justify-between space-y-4 hover:border-slate-300 dark:hover:border-slate-700 transition-colors shadow-sm"
             >
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-cyan-400">Phase {step.step}</span>
-                  {idx < 4 && <ArrowRight className="w-3.5 h-3.5 text-zinc-600 hidden md:block" />}
+                  <span className="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 tabular-nums">Phase {step.step}</span>
+                  {idx < 4 && <ArrowRight className="w-3.5 h-3.5 text-slate-400 dark:text-slate-600 hidden md:block" />}
                 </div>
 
-                <h4 className="text-sm font-bold text-white">{step.title}</h4>
-                <div className="text-[11px] font-mono text-zinc-400">{step.subtitle}</div>
-                <p className="text-xs text-zinc-400 leading-snug">{step.description}</p>
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white">{step.title}</h4>
+                <div className="text-[11px] font-mono text-slate-500 dark:text-slate-400">{step.subtitle}</div>
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-snug">{step.description}</p>
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-zinc-800/80 text-xs">
+              <div className="space-y-2 pt-3 border-t border-slate-200 dark:border-slate-800 text-xs">
                 <div>
-                  <span className="text-[10px] font-mono text-zinc-400 uppercase font-semibold">Core Deliverables</span>
+                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">Core Deliverables</span>
                   <ul className="mt-1 space-y-1">
                     {step.outputs.map((out, oIdx) => (
-                      <li key={oIdx} className="text-[11px] text-zinc-300 leading-tight">✓ {out}</li>
+                      <li key={oIdx} className="text-[11px] text-slate-700 dark:text-slate-300 leading-tight">✓ {out}</li>
                     ))}
                   </ul>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-mono text-zinc-400 uppercase font-semibold">Powers</span>
+                  <span className="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase font-semibold">Powers</span>
                   <div className="flex flex-wrap gap-1 mt-0.5">
                     {step.mappedStories.map((ms, msIdx) => (
-                      <span key={msIdx} className="text-[10px] font-mono text-cyan-300 bg-zinc-950 px-1.5 py-0.5 rounded border border-zinc-800">
+                      <span key={msIdx} className="text-[10px] font-mono text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/60 px-1.5 py-0.5 rounded border border-indigo-200 dark:border-indigo-800/60">
                         {ms}
                       </span>
                     ))}
@@ -141,19 +141,19 @@ export const UcdEngineView: React.FC<UcdEngineViewProps> = ({ frameworkData }) =
       </div>
 
       {/* Cross-Matrix: 5 Stories x 5 UCD Phases */}
-      <section className="bg-zinc-900/80 border border-zinc-800 rounded-2xl p-6 sm:p-8 shadow-xl backdrop-blur-md space-y-5">
-        <div className="border-b border-zinc-800 pb-3">
-          <h3 className="text-xs font-mono uppercase tracking-wider text-zinc-400">
+      <section className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="border-b border-slate-200 dark:border-slate-800 pb-3">
+          <h3 className="text-xs font-mono uppercase tracking-wider text-slate-700 dark:text-slate-300 font-semibold">
             E2E Framework Alignment Matrix (5 Stories &times; 5 UCD Phases)
           </h3>
-          <p className="text-xs text-zinc-400 mt-0.5">
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
             How the 5 corporate stories synthesize with the User-Centered Design practical engine
           </p>
         </div>
 
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs border border-zinc-800 rounded-xl overflow-hidden">
-            <thead className="bg-zinc-950 font-mono text-zinc-400 uppercase text-[10px] border-b border-zinc-800">
+          <table className="w-full text-left text-xs border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <thead className="bg-slate-50 dark:bg-slate-950 font-mono text-slate-500 dark:text-slate-400 uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
               <tr>
                 <th className="py-3 px-3">E2E Story</th>
                 <th className="py-3 px-3">1. Analysis</th>
@@ -163,46 +163,46 @@ export const UcdEngineView: React.FC<UcdEngineViewProps> = ({ frameworkData }) =
                 <th className="py-3 px-3">5. Success Results</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-zinc-800">
-              <tr className="hover:bg-zinc-800/40">
-                <td className="py-3 px-3 font-semibold text-white">01. Market Story</td>
-                <td className="py-3 px-3 text-zinc-300">Competitive IA & Market Trends</td>
-                <td className="py-3 px-3 text-zinc-300">Value Proposition Mapping</td>
-                <td className="py-3 px-3 text-zinc-600 font-mono text-[11px]">—</td>
-                <td className="py-3 px-3 text-zinc-600 font-mono text-[11px]">—</td>
-                <td className="py-3 px-3 text-zinc-300">Market Share Goals</td>
+            <tbody className="divide-y divide-slate-200 dark:divide-slate-800">
+              <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white">01. Market Story</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Competitive IA & Market Trends</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Value Proposition Mapping</td>
+                <td className="py-3 px-3 text-slate-400 dark:text-slate-600 font-mono text-[11px]">—</td>
+                <td className="py-3 px-3 text-slate-400 dark:text-slate-600 font-mono text-[11px]">—</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Market Share Goals</td>
               </tr>
-              <tr className="hover:bg-zinc-800/40">
-                <td className="py-3 px-3 font-semibold text-white">02. Customer Story</td>
-                <td className="py-3 px-3 text-zinc-300">Customer & Stakeholder Interviews</td>
-                <td className="py-3 px-3 text-zinc-300">Use Cases & Blueprinting</td>
-                <td className="py-3 px-3 text-zinc-300">Journey Mapping & Touchpoints</td>
-                <td className="py-3 px-3 text-zinc-300">Customer Feedback Loops</td>
-                <td className="py-3 px-3 text-zinc-600 font-mono text-[11px]">—</td>
+              <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white">02. Customer Story</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Customer & Stakeholder Interviews</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Use Cases & Blueprinting</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Journey Mapping & Touchpoints</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Customer Feedback Loops</td>
+                <td className="py-3 px-3 text-slate-400 dark:text-slate-600 font-mono text-[11px]">—</td>
               </tr>
-              <tr className="hover:bg-zinc-800/40">
-                <td className="py-3 px-3 font-semibold text-white">03. Technology Story</td>
-                <td className="py-3 px-3 text-zinc-300">Platform Limits & Feasibility</td>
-                <td className="py-3 px-3 text-zinc-300">BCR Scoring & API Specs</td>
-                <td className="py-3 px-3 text-zinc-300">Design System & WCAG Standards</td>
-                <td className="py-3 px-3 text-zinc-300">Latency & Accessibility Testing</td>
-                <td className="py-3 px-3 text-zinc-600 font-mono text-[11px]">—</td>
+              <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white">03. Technology Story</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Platform Limits & Feasibility</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">BCR Scoring & API Specs</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Design System & WCAG Standards</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Latency & Accessibility Testing</td>
+                <td className="py-3 px-3 text-slate-400 dark:text-slate-600 font-mono text-[11px]">—</td>
               </tr>
-              <tr className="hover:bg-zinc-800/40">
-                <td className="py-3 px-3 font-semibold text-white">04. User Story</td>
-                <td className="py-3 px-3 text-zinc-300">Focus Groups & Persona Definition</td>
-                <td className="py-3 px-3 text-zinc-300">Task Flows & Job-to-be-Done</td>
-                <td className="py-3 px-3 text-zinc-300">E2E UI Workflows & Prototypes</td>
-                <td className="py-3 px-3 text-zinc-300">Nielsen 10 Heuristics & Usability Plan</td>
-                <td className="py-3 px-3 text-zinc-300">Task Completion & Drop-offs</td>
+              <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white">04. User Story</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Focus Groups & Persona Definition</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Task Flows & Job-to-be-Done</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">E2E UI Workflows & Prototypes</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Nielsen 10 Heuristics & Usability Plan</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">Task Completion & Drop-offs</td>
               </tr>
-              <tr className="hover:bg-zinc-800/40">
-                <td className="py-3 px-3 font-semibold text-white">05. Success Story</td>
-                <td className="py-3 px-3 text-zinc-600 font-mono text-[11px]">—</td>
-                <td className="py-3 px-3 text-zinc-300">KPI & KBI Target Baselines</td>
-                <td className="py-3 px-3 text-zinc-600 font-mono text-[11px]">—</td>
-                <td className="py-3 px-3 text-zinc-300">John Brooke 10-Item Usability Scale</td>
-                <td className="py-3 px-3 text-emerald-400 font-semibold font-mono">SUS Score &gt;80.3 & NPS Roadmap</td>
+              <tr className="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+                <td className="py-3 px-3 font-semibold text-slate-900 dark:text-white">05. Success Story</td>
+                <td className="py-3 px-3 text-slate-400 dark:text-slate-600 font-mono text-[11px]">—</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">KPI & KBI Target Baselines</td>
+                <td className="py-3 px-3 text-slate-400 dark:text-slate-600 font-mono text-[11px]">—</td>
+                <td className="py-3 px-3 text-slate-700 dark:text-slate-300">John Brooke 10-Item Usability Scale</td>
+                <td className="py-3 px-3 text-emerald-700 dark:text-emerald-400 font-semibold font-mono">SUS Score &gt;80.3 & NPS Roadmap</td>
               </tr>
             </tbody>
           </table>
